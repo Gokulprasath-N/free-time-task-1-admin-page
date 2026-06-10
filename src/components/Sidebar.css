@@ -1,0 +1,308 @@
+/* Sidebar Container */
+.sidebar {
+  width: 270px;
+  height: 100vh;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: flex-start;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+/* Sidebar scrollbar style */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Brand Header Area */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #605dec; /* Trezo Purple Logo Color */
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+}
+
+/* Navigation Content */
+.sidebar-nav {
+  padding: 18px 16px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.8px;
+  padding-left: 12px;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+}
+
+.sidebar-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Menu Item Container */
+.sidebar-menu-item-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Menu Item Element */
+.sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  color: #475569; /* Muted Slate */
+  text-decoration: none;
+}
+
+.sidebar-menu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  color: #64748b; /* Cool grey default */
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-menu-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Hover State */
+.sidebar-menu-item:hover {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.sidebar-menu-item:hover .menu-icon {
+  color: #1e293b;
+}
+
+/* Active State (e.g. Procure Queues) */
+.sidebar-menu-item.active {
+  background-color: #ebf5ff; /* Light soft blue */
+  color: #2563eb; /* Royal blue */
+}
+
+.sidebar-menu-item.active .menu-icon {
+  color: #2563eb;
+}
+
+.sidebar-menu-item.active .sidebar-menu-item-label {
+  font-weight: 600;
+}
+
+/* Menu Item Right-Side elements */
+.sidebar-menu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Badges */
+.sidebar-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.badge-orange {
+  background-color: #fff7ed;
+  color: #ea580c;
+}
+
+.badge-green {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+.badge-pink {
+  background-color: #fdf2f8;
+  color: #db2777;
+}
+
+/* Submenu Chevron Arrow */
+.submenu-arrow {
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+}
+
+.sidebar-menu-item:hover .submenu-arrow {
+  color: #64748b;
+}
+
+.sidebar-menu-item.active .submenu-arrow {
+  color: #2563eb;
+}
+
+.submenu-arrow.open {
+  transform: rotate(90deg);
+}
+
+/* Submenu Lists */
+.sidebar-submenu-list {
+  list-style: none;
+  padding: 0 0 0 38px;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-submenu-list.open {
+  max-height: 200px; /* Arbitrary height to allow smooth transition */
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+
+/* Submenu Items */
+.sidebar-submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.submenu-bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-submenu-item:hover {
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+.sidebar-submenu-item:hover .submenu-bullet {
+  background-color: #64748b;
+}
+
+.sidebar-submenu-item.active {
+  color: #2563eb;
+  font-weight: 600;
+  background-color: #f0f6ff;
+}
+
+.sidebar-submenu-item.active .submenu-bullet {
+  background-color: #2563eb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+    padding: 0;
+  }
+
+  .sidebar-brand-name,
+  .sidebar-section-title,
+  .sidebar-menu-item-label,
+  .sidebar-menu-item-right,
+  .sidebar-submenu-list {
+    display: none;
+  }
+
+  .sidebar-brand {
+    padding: 20px 0;
+    justify-content: center;
+  }
+
+  .sidebar-nav {
+    padding: 12px 8px;
+  }
+
+  .sidebar-menu-item {
+    padding: 12px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .sidebar-menu-item-left {
+    justify-content: center;
+  }
+}
